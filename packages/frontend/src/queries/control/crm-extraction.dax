@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    ROLLUPADDISSUBTOTAL('Extracción_CRM'[Estado OV], "IsGrandTotal"),
+    FILTER(ALL('Extracción_CRM'[Fecha Oportunidad]), 'Extracción_CRM'[Fecha Oportunidad] >= DATE(2026, 1, 1)),
+    "BOs", [BOS_EXT_CRM_E&I],
+    "Volume", SUM('Extracción_CRM'[Volumen Ofertado total (€)])
+)
+ORDER BY [IsGrandTotal] DESC, 'Extracción_CRM'[Estado OV] ASC

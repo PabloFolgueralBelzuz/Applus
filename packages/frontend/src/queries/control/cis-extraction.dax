@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    ROLLUPADDISSUBTOTAL('Extracción_CIS'[Actual Status], "IsGrandTotal"),
+    FILTER(ALL('Extracción_CIS'[Date Opportunity]), 'Extracción_CIS'[Date Opportunity] >= DATE(2026, 1, 1)),
+    "BOs", [BOs Extracción CIS],
+    "Volume", SUM('Extracción_CIS'[Volume A+ €])
+)
+ORDER BY [IsGrandTotal] DESC, 'Extracción_CIS'[Actual Status] ASC

@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    ROLLUPADDISSUBTOTAL('SILVER_CRM'[Status_Name], "IsGrandTotal"),
+    FILTER(ALL('SILVER_CRM'[OpportunityDate]), 'SILVER_CRM'[OpportunityDate] >= DATE(2026, 1, 1)),
+    "BOs", [BOs Silver CRM],
+    "Volume", SUM('SILVER_CRM'[ApplusParticipationAmount])
+)
+ORDER BY [IsGrandTotal] DESC, 'SILVER_CRM'[Status_Name] ASC

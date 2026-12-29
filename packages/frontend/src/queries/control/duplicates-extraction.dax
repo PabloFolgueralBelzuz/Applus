@@ -1,0 +1,2 @@
+EVALUATE 'Duplicados OvNumber CRM LABS'
+ORDER BY 'Duplicados OvNumber CRM LABS'[Repeticiones] DESC, 'Duplicados OvNumber CRM LABS'[OV_Number] ASC

@@ -1,4 +1,29 @@
-# Universal App Template
+# Control SILVER · GOLD · CRM
+
+App de consulta basada en el PBIP `Control_SILVER_GOLD_CRM`, conectada al modelo
+publicado del mismo nombre mediante el conector `controlcrm`.
+
+- **CRM y CIS:** compara extracción, SILVER y GOLD desde el 01/01/2026 por fecha
+  de oportunidad. GOLD se filtra por `Source = CRM` o `Source = CIS`.
+- **LABS:** compara las tres capas desde el 01/01/2026 por fecha de creación,
+  utilizando los importes base del PBIP.
+- **Duplicados LABS:** hace accesible el diagnóstico de la página oculta del PBIP.
+  Lee las tablas calculadas originales, sin filtro temporal adicional. Las OV
+  vacías se muestran como «Sin número de OV», no como un único negocio duplicado.
+- Los recuentos utilizan las ocho medidas originales del modelo. Sus claves
+  distintas no siempre coinciden entre tablas. Los totales de las comparativas
+  proceden del modelo y no se calculan sumando recuentos por estado.
+- El volumen usa las columnas originales, sin conversión de unidades; se presenta
+  con dos decimales. Se conservan los estados originales de cada sistema.
+- **Actualizar datos** vuelve a consultar la vista activa; no refresca el modelo,
+  las extracciones ni los lakehouses. Las tablas permiten ordenar; los filtros
+  locales están desactivados para mantener coherentes los totales del modelo.
+
+La app requiere inicio de sesión y acceso al modelo. No guarda datos de negocio
+ni modifica los sistemas de origen. Fabricator gestiona la ejecución local y la
+publicación; no es necesario iniciar otro servidor.
+
+## Referencia de la plantilla
 
 > **⚠️ This repository is under active development.** Features and instructions may change.
 

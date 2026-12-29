@@ -1,0 +1,2 @@
+EVALUATE 'Duplicados OvNumber Gold Labs'
+ORDER BY 'Duplicados OvNumber Gold Labs'[Repeticiones] DESC, 'Duplicados OvNumber Gold Labs'[OvNumber] ASC

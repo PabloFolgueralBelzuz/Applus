@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    ROLLUPADDISSUBTOTAL('Extracción_LABS'[Status Reason], "IsGrandTotal"),
+    FILTER(ALL('Extracción_LABS'[Created On]), 'Extracción_LABS'[Created On] >= DATE(2026, 1, 1)),
+    "BOs", [BOs_EXT_LABS],
+    "Volume", SUM('Extracción_LABS'[Total Amount (Base)])
+)
+ORDER BY [IsGrandTotal] DESC, 'Extracción_LABS'[Status Reason] ASC

@@ -6,11 +6,16 @@
 //-----------------------------------------------------------------------
 
 import { createRoot } from 'react-dom/client';
+import { overrideFormattingLocale, setStrings } from '@microsoft/fabric-visuals-core';
+import { strings } from '@microsoft/fabric-visuals-core/localization/locales/es';
 
 import { Root } from './Root';
 import { bootstrapAuth } from './services/rayfin-auth.service';
 
 import './global.css';
+
+setStrings('es', strings);
+overrideFormattingLocale('es-ES');
 
 const rayfinAuthService = await bootstrapAuth();
 

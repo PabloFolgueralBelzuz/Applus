@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    ROLLUPADDISSUBTOTAL('GOLD_Fact_Opportunities LABS'[StatusDescription], "IsGrandTotal"),
+    FILTER(ALL('GOLD_Fact_Opportunities LABS'[CreatedOn]), 'GOLD_Fact_Opportunities LABS'[CreatedOn] >= DATE(2026, 1, 1)),
+    "BOs", [Opportunity_Gold_Dist],
+    "Volume", SUM('GOLD_Fact_Opportunities LABS'[ParticipationAmountBase])
+)
+ORDER BY [IsGrandTotal] DESC, 'GOLD_Fact_Opportunities LABS'[StatusDescription] ASC

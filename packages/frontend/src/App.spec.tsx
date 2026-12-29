@@ -5,27 +5,40 @@
 // </copyright>
 //-----------------------------------------------------------------------
 
-import { render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 
-// The welcome view polls a dev-only activity endpoint via `useSourceActivity`.
-// In this smoke test there is no dev server, so stub the hook to return no feed:
-// the view renders its illustrative state synchronously and nothing settles after
-// the test (which would otherwise log a React `act(...)` warning).
-vi.mock('./Welcome.activity', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('./Welcome.activity')>();
-  return { ...actual, useSourceActivity: () => null };
-});
+vi.mock('./components/control-dashboard', () => ({
+  ControlDashboard: ({ page }: { page: string }) => <p>Vista {page}</p>,
+}));
 
 import App from '@/App';
 
 describe('App', () => {
-  it('renders without throwing', () => {
-    expect(() => render(<App />)).not.toThrow();
+  it('opens the CRM and CIS comparison by default', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Control SILVER · GOLD · CRM');
+    expect(screen.getByText('Vista crm')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'CRM y CIS' })).toHaveAttribute('aria-current', 'page');
   });
 
-  it('mounts content into the document', () => {
+  it('navigates between the PBIP pages and the duplicates diagnostic', () => {
     render(<App />);
-    expect(document.body).not.toBeEmptyDOMElement();
+    fireEvent.click(screen.getByRole('button', { name: 'LABS' }));
+    expect(screen.getByText('Vista labs')).toBeVisible();
+    expect(screen.getByText('Fecha de creación desde el 01/01/2026')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Duplicados LABS' }));
+    expect(screen.getByText('Vista duplicates')).toBeVisible();
+    expect(screen.queryByText('Fecha de creación desde el 01/01/2026')).toBeNull();
+  });
+
+  it('remounts the active comparison when refreshing without changing the page', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'LABS' }));
+    const previous = screen.getByText('Vista labs');
+    fireEvent.click(screen.getByRole('button', { name: 'Actualizar datos' }));
+    expect(previous).not.toBeInTheDocument();
+    expect(screen.getByText('Vista labs')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Informe original' })).toHaveAttribute('rel', 'noopener noreferrer');
   });
 });

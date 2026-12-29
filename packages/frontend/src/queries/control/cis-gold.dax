@@ -1,0 +1,9 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    ROLLUPADDISSUBTOTAL('GOLD_Fact_Opportunities_CRM_CIS'[StatusDescription], "IsGrandTotal"),
+    FILTER(ALL('GOLD_Fact_Opportunities_CRM_CIS'[OpportunityDate]), 'GOLD_Fact_Opportunities_CRM_CIS'[OpportunityDate] >= DATE(2026, 1, 1)),
+    TREATAS({"CIS"}, 'GOLD_Fact_Opportunities_CRM_CIS'[Source]),
+    "BOs", [BOs Gold],
+    "Volume", SUM('GOLD_Fact_Opportunities_CRM_CIS'[ParticipationAmount])
+)
+ORDER BY [IsGrandTotal] DESC, 'GOLD_Fact_Opportunities_CRM_CIS'[StatusDescription] ASC

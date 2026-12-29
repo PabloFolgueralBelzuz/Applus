@@ -8,17 +8,17 @@
    `useCssTheme()` and project them into a JS theme object (Vega's SVG output
    cannot resolve `var()` references). */
 @theme static {
-  --color-brand: #0f6cbd; /* bar/area fills, button-like brand surfaces */
-  --color-brand-foreground: #0f6cbd; /* line/point marks, branded text & emphasis */
-  --color-hover: #f5f5f5; /* row/cell hover surface in DataGrid + visuals */
+  --color-brand: #bc4813;
+  --color-brand-foreground: #a53d0c;
+  --color-hover: #faf6f0;
 }
 
 @theme {
   /* Color tokens — light theme
      Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
      Each token has a -foreground pair for text on that surface. */
-  --color-background: #ffffff; /* page background */
-  --color-foreground: #242424; /* default text */
+  --color-background: #f6f5f1;
+  --color-foreground: #252b2a;
 
   --color-card: #ffffff; /* card surfaces */
   --color-card-foreground: #242424;
@@ -26,24 +26,32 @@
   --color-popover: #ffffff; /* popover/dropdown surfaces */
   --color-popover-foreground: #242424;
 
-  --color-primary: #0f6cbd; /* primary actions & buttons */
+  --color-primary: #b3440d;
   --color-primary-foreground: #ffffff;
 
   --color-secondary: #fafafa; /* secondary actions */
   --color-secondary-foreground: #242424;
 
-  --color-muted: #f0f0f0; /* subtle backgrounds */
-  --color-muted-foreground: #616161; /* subdued text */
+  --color-muted: #ecece5;
+  --color-muted-foreground: #616761;
 
-  --color-accent: #f5f5f5; /* accent highlights */
+  --color-accent: #f4ece2;
   --color-accent-foreground: #242424;
 
   --color-destructive: #c50f1f; /* errors & destructive actions */
   --color-destructive-foreground: #ffffff;
 
-  --color-border: #e0e0e0; /* default border */
-  --color-input: #e0e0e0; /* input field borders */
-  --color-ring: #0f6cbd; /* focus rings */
+  --color-border: #dedfd6;
+  --color-input: #dedfd6;
+  --color-ring: #b3440d;
+  --color-source: #536d64;
+  --color-silver: #657587;
+  --color-gold: #9a6b0a;
+  --color-notice: #fff6e3;
+  --color-notice-foreground: #72531c;
+  --spacing-sidebar: 244px;
+  --container-dashboard: 1600px;
+  --spacing-control-grid: 450px;
 
   --radius-none: 0;
   --radius-sm: 2px;
@@ -108,20 +116,11 @@
 
   /* Font Families
      Usage: font-* (e.g. font-heading, font-base) */
-  --font-heading:
-    'Segoe UI', 'Segoe UI Web (West European)',
-    /* headings, titles, display text */ -apple-system, BlinkMacSystemFont,
-    Roboto, 'Helvetica Neue', sans-serif;
-  --font-base:
-    'Segoe UI', 'Segoe UI Web (West European)',
-    /* body text, labels, UI controls */ -apple-system, BlinkMacSystemFont,
-    Roboto, 'Helvetica Neue', sans-serif;
+  --font-heading: 'Manrope', 'Segoe UI', sans-serif;
+  --font-base: 'Source Sans 3', 'Segoe UI', sans-serif;
   --font-monospace:
     Consolas, 'Courier New', Courier, monospace; /* code, pre-formatted text */
-  --font-numeric:
-    Bahnschrift, 'Segoe UI',
-    /* KPI values, numeric displays */ 'Segoe UI Web (West European)',
-    -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --font-numeric: 'Manrope', 'Segoe UI', sans-serif;
 
   /* Icon Sizes — 100-based scale
      Usage: icon-size-* custom utility (e.g. icon-size-200) */
@@ -142,37 +141,42 @@
 @layer base {
   .dark {
     /* Color tokens — dark theme */
-    --color-background: #292929;
-    --color-foreground: #ffffff;
+    --color-background: #171d1c;
+    --color-foreground: #f3f3ec;
 
-    --color-card: #292929;
-    --color-card-foreground: #ffffff;
+    --color-card: #202827;
+    --color-card-foreground: #f3f3ec;
 
-    --color-popover: #292929;
-    --color-popover-foreground: #ffffff;
+    --color-popover: #293330;
+    --color-popover-foreground: #f3f3ec;
 
-    --color-primary: #115ea3;
-    --color-primary-foreground: #ffffff;
+    --color-primary: #ffad79;
+    --color-primary-foreground: #301b10;
 
-    --color-secondary: #1f1f1f;
+    --color-secondary: #242d2a;
     --color-secondary-foreground: #ffffff;
 
-    --color-muted: #141414;
-    --color-muted-foreground: #adadad;
+    --color-muted: #151c19;
+    --color-muted-foreground: #b1bdb7;
 
-    --color-accent: #3d3d3d;
+    --color-accent: #35413b;
     --color-accent-foreground: #ffffff;
 
-    --color-destructive: #c50f1f;
+    --color-destructive: #ff8e96;
     --color-destructive-foreground: #ffffff;
 
-    --color-border: #525252;
-    --color-input: #525252;
-    --color-ring: #479ef5;
+    --color-border: #3d4943;
+    --color-input: #3d4943;
+    --color-ring: #ffad79;
 
-    --color-brand: #115ea3;
-    --color-brand-foreground: #479ef5;
-    --color-hover: #3d3d3d;
+    --color-brand: #ffad79;
+    --color-brand-foreground: #ffad79;
+    --color-hover: #35413b;
+    --color-source: #a2cebb;
+    --color-silver: #b1c6df;
+    --color-gold: #e6c77e;
+    --color-notice: #352f22;
+    --color-notice-foreground: #e4cb98;
   }
 }
 
@@ -182,7 +186,24 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background font-base text-foreground antialiased;
+  }
+
+  button, select, input, textarea {
+    font-family: inherit;
+  }
+
+  button, a {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  }
+
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
   }
 }
 

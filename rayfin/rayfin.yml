@@ -24,3 +24,14 @@ services:
     assetAccess: protected
     embedded:
       only: false
+connectors:
+  - name: controlcrm
+    type: fabric-semanticmodel
+    config:
+      workspaceId: d3ae61fa-972c-4ece-98c8-758551b230a1
+      itemId: 79e26041-2697-45e9-8a1d-edecba0a162e
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery
