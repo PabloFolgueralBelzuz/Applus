@@ -123,7 +123,7 @@ export function ControlDashboard({ page }: { page: 'crm' | 'labs' | 'duplicates'
     <div className="space-y-600">
       <Notice>{page === 'crm'
         ? <><strong>Cómo interpretar las diferencias.</strong> Según el PBIP, los desfases entre actualizaciones pueden explicar diferencias con CRM. En CIS, los registros compartidos con CRM pueden quedar en GOLD únicamente como CRM. Son posibles causas, no una clasificación automática de errores.</>
-        : <><strong>Atención a la deduplicación.</strong> Según el PBIP, algunos duplicados de SILVER desaparecen en GOLD. Compara los recuentos distintos y consulta «Duplicados LABS» para revisar las repeticiones.</>}</Notice>
+        : <><strong>Atención a la deduplicación.</strong> Según el PBIP, algunos duplicados de SILVER desaparecen en GOLD. Ten en cuenta este proceso al comparar los recuentos distintos de ambas capas.</>}</Notice>
       {page === 'crm' ? (
         <>
           <ComparisonGroup title="CRM" subtitle="Extracción → SILVER → GOLD · Source = CRM en GOLD" definitions={controlGroups.crm} />

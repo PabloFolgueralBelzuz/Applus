@@ -6,18 +6,17 @@
 //-----------------------------------------------------------------------
 
 import { useState } from 'react';
-import { ArrowUpRight, Database, Files, Layers3, Moon, RefreshCw, ShieldCheck, Sun } from 'lucide-react';
+import { ArrowUpRight, Database, Layers3, Moon, RefreshCw, ShieldCheck, Sun } from 'lucide-react';
 
 import { ControlDashboard } from '@/components/control-dashboard';
 import { useTheme } from '@/hooks/theme.context';
 import { cn } from '@/lib/utils';
 
-type Page = 'crm' | 'labs' | 'duplicates';
+type Page = 'crm' | 'labs';
 
 const pages = [
   { id: 'crm', label: 'CRM y CIS', icon: Layers3 },
   { id: 'labs', label: 'LABS', icon: Database },
-  { id: 'duplicates', label: 'Duplicados LABS', icon: Files },
 ] as const;
 
 export default function App() {
@@ -28,7 +27,9 @@ export default function App() {
     <div className="min-h-screen bg-background font-base text-foreground lg:flex">
       <aside className="flex shrink-0 flex-col border-b border-border bg-card lg:min-h-screen lg:w-sidebar lg:border-r lg:border-b-0">
         <div className="border-b border-border p-600 lg:p-800">
-          <div className="font-heading text-hero-800 font-bold tracking-tight text-primary">applus<span className="text-foreground">+</span></div>
+          <div className="rounded-lg bg-logo-background p-300">
+            <img src="/applus-logo.svg" alt="Applus+" width={1693} height={523} className="h-auto w-logo max-w-full" />
+          </div>
           <div className="mt-100 text-200 font-semibold uppercase tracking-widest text-muted-foreground">Data control center</div>
         </div>
         <nav aria-label="Áreas de control" className="flex gap-200 overflow-x-auto p-400 lg:flex-col lg:p-600">
@@ -41,7 +42,7 @@ export default function App() {
         </nav>
         <div className="mt-auto hidden p-600 lg:block">
           <div className="rounded-xl border border-border bg-background p-400 text-200 leading-300 text-muted-foreground">
-            <ShieldCheck className="mb-200 icon-size-300 text-primary" aria-hidden="true" />
+            <ShieldCheck className="mb-200 icon-size-300 text-brand-foreground" aria-hidden="true" />
             <p className="font-semibold text-foreground">Acceso protegido</p>
             <p className="mt-100">Consulta de solo lectura sobre el modelo semántico.</p>
           </div>
@@ -51,7 +52,7 @@ export default function App() {
         <header className="flex flex-wrap items-center justify-between gap-300 border-b border-border bg-card px-600 py-400 lg:px-800">
           <div className="flex items-center gap-200 text-200 text-muted-foreground"><span className="h-200 w-200 rounded-full bg-primary" />APPLUS / CONTROL DE DATOS</div>
           <div className="flex items-center gap-400">
-            <a className="inline-flex items-center gap-200 text-200 font-medium hover:text-primary" href="https://app.powerbi.com/groups/d3ae61fa-972c-4ece-98c8-758551b230a1/reports/28e70c34-c5d6-4acd-a5f8-c720c1a524ba" target="_blank" rel="noopener noreferrer">
+            <a className="inline-flex items-center gap-200 text-200 font-medium hover:text-brand-foreground" href="https://app.powerbi.com/groups/d3ae61fa-972c-4ece-98c8-758551b230a1/reports/28e70c34-c5d6-4acd-a5f8-c720c1a524ba" target="_blank" rel="noopener noreferrer">
               Informe original<ArrowUpRight className="icon-size-200" aria-hidden="true" />
             </a>
             <button className="rounded-lg border border-border p-200 hover:bg-accent" type="button" onClick={toggleTheme} aria-label={isDark ? 'Activar tema claro' : 'Activar tema oscuro'}>
@@ -61,7 +62,7 @@ export default function App() {
         </header>
         <main className="mx-auto max-w-dashboard space-y-600 p-400 sm:p-600 lg:p-800">
           <div>
-            <p className="mb-200 text-200 font-semibold uppercase tracking-widest text-primary">Trazabilidad · Conciliación · Calidad</p>
+            <p className="mb-200 text-200 font-semibold uppercase tracking-widest text-brand-foreground">Trazabilidad · Conciliación · Calidad</p>
             <h1 className="font-heading text-hero-800 leading-hero-800 font-semibold tracking-tight">Control SILVER · GOLD · CRM</h1>
             <p className="mt-200 text-300 leading-400 text-muted-foreground">Compara oportunidades y volumen entre las extracciones de origen y las capas de datos.</p>
           </div>
@@ -69,7 +70,7 @@ export default function App() {
             <div className="flex flex-wrap items-end justify-between gap-400">
               <div>
                 <h2 className="font-heading text-600 font-semibold">{pages.find((item) => item.id === page)?.label}</h2>
-                <p className="mt-100 text-300 text-muted-foreground">{page === 'crm' ? 'Fecha de oportunidad desde el 01/01/2026' : page === 'labs' ? 'Fecha de creación desde el 01/01/2026' : 'Tablas de duplicados del modelo original'}</p>
+                <p className="mt-100 text-300 text-muted-foreground">{page === 'crm' ? 'Fecha de oportunidad desde el 01/01/2026' : 'Fecha de creación desde el 01/01/2026'}</p>
               </div>
               <button type="button" onClick={() => setRevision((value) => value + 1)} className="inline-flex items-center gap-200 rounded-lg border border-border bg-card px-400 py-300 text-300 font-semibold hover:bg-accent"><RefreshCw className="icon-size-200" aria-hidden="true" />Actualizar datos</button>
             </div>

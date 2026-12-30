@@ -5,7 +5,7 @@ import { useSemanticModelQuery } from '@/hooks/use-semantic-model-query';
 import { SemanticModelQueryError } from '@/lib/semantic-model-errors';
 import { controlGroups, duplicateQueries } from '@/queries';
 
-import { QueryCard } from './control-dashboard';
+import { ControlDashboard, QueryCard } from './control-dashboard';
 
 vi.mock('@/hooks/use-semantic-model-query', () => ({ useSemanticModelQuery: vi.fn() }));
 vi.mock('@microsoft/fabric-datagrid', () => ({
@@ -26,6 +26,15 @@ beforeEach(() => {
 });
 
 describe('query cards', () => {
+  it('does not direct users to the hidden duplicates page from LABS', () => {
+    render(<ControlDashboard page="labs" />);
+    expect(screen.getByText('Atención a la deduplicación.')).toBeVisible();
+    expect(screen.queryByText(/Duplicados LABS/)).toBeNull();
+    expect(mockQuery.mock.calls.map(([definition]) => definition.query)).toEqual(
+      controlGroups.labs.map((definition) => definition.query),
+    );
+  });
+
   it('shows loading without invented metrics', () => {
     render(<QueryCard definition={controlGroups.crm[0]} />);
     expect(screen.getByRole('status')).toHaveTextContent('Consultando el modelo');

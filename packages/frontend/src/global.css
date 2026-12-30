@@ -8,48 +8,50 @@
    `useCssTheme()` and project them into a JS theme object (Vega's SVG output
    cannot resolve `var()` references). */
 @theme static {
-  --color-brand: #bc4813;
-  --color-brand-foreground: #a53d0c;
-  --color-hover: #faf6f0;
+  --color-brand: #ff6900;
+  --color-brand-foreground: #a94400;
+  --color-hover: #fff1e6;
 }
 
 @theme {
   /* Color tokens — light theme
      Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
      Each token has a -foreground pair for text on that surface. */
-  --color-background: #f6f5f1;
-  --color-foreground: #252b2a;
+  --color-background: #f6f6f6;
+  --color-foreground: #323233;
 
   --color-card: #ffffff; /* card surfaces */
-  --color-card-foreground: #242424;
+  --color-card-foreground: #323233;
+  --color-logo-background: #ffffff;
 
   --color-popover: #ffffff; /* popover/dropdown surfaces */
-  --color-popover-foreground: #242424;
+  --color-popover-foreground: #323233;
 
-  --color-primary: #b3440d;
-  --color-primary-foreground: #ffffff;
+  --color-primary: #ff6900;
+  --color-primary-foreground: #1c1c1e;
 
   --color-secondary: #fafafa; /* secondary actions */
-  --color-secondary-foreground: #242424;
+  --color-secondary-foreground: #323233;
 
-  --color-muted: #ecece5;
-  --color-muted-foreground: #616761;
+  --color-muted: #ededed;
+  --color-muted-foreground: #665a55;
 
-  --color-accent: #f4ece2;
-  --color-accent-foreground: #242424;
+  --color-accent: #fff1e6;
+  --color-accent-foreground: #323233;
 
   --color-destructive: #c50f1f; /* errors & destructive actions */
   --color-destructive-foreground: #ffffff;
 
-  --color-border: #dedfd6;
-  --color-input: #dedfd6;
-  --color-ring: #b3440d;
-  --color-source: #536d64;
-  --color-silver: #657587;
-  --color-gold: #9a6b0a;
-  --color-notice: #fff6e3;
-  --color-notice-foreground: #72531c;
+  --color-border: #ddd7d4;
+  --color-input: #ddd7d4;
+  --color-ring: #a94400;
+  --color-source: #746661;
+  --color-silver: #323233;
+  --color-gold: #ff6900;
+  --color-notice: #fff1e6;
+  --color-notice-foreground: #78401c;
   --spacing-sidebar: 244px;
+  --spacing-logo: 160px;
   --container-dashboard: 1600px;
   --spacing-control-grid: 450px;
 
@@ -141,42 +143,42 @@
 @layer base {
   .dark {
     /* Color tokens — dark theme */
-    --color-background: #171d1c;
-    --color-foreground: #f3f3ec;
+    --color-background: #1c1c1e;
+    --color-foreground: #f6f6f6;
 
-    --color-card: #202827;
-    --color-card-foreground: #f3f3ec;
+    --color-card: #29292b;
+    --color-card-foreground: #f6f6f6;
 
-    --color-popover: #293330;
-    --color-popover-foreground: #f3f3ec;
+    --color-popover: #323233;
+    --color-popover-foreground: #f6f6f6;
 
-    --color-primary: #ffad79;
-    --color-primary-foreground: #301b10;
+    --color-primary: #ff6900;
+    --color-primary-foreground: #1c1c1e;
 
-    --color-secondary: #242d2a;
+    --color-secondary: #323233;
     --color-secondary-foreground: #ffffff;
 
-    --color-muted: #151c19;
-    --color-muted-foreground: #b1bdb7;
+    --color-muted: #232325;
+    --color-muted-foreground: #c9c1bd;
 
-    --color-accent: #35413b;
+    --color-accent: #40332b;
     --color-accent-foreground: #ffffff;
 
     --color-destructive: #ff8e96;
     --color-destructive-foreground: #ffffff;
 
-    --color-border: #3d4943;
-    --color-input: #3d4943;
-    --color-ring: #ffad79;
+    --color-border: #514945;
+    --color-input: #514945;
+    --color-ring: #ff6900;
 
-    --color-brand: #ffad79;
-    --color-brand-foreground: #ffad79;
-    --color-hover: #35413b;
-    --color-source: #a2cebb;
-    --color-silver: #b1c6df;
-    --color-gold: #e6c77e;
-    --color-notice: #352f22;
-    --color-notice-foreground: #e4cb98;
+    --color-brand: #ff6900;
+    --color-brand-foreground: #ff9a52;
+    --color-hover: #40332b;
+    --color-source: #a89b95;
+    --color-silver: #c9c1bd;
+    --color-gold: #ff6900;
+    --color-notice: #382b23;
+    --color-notice-foreground: #ffd2b3;
   }
 }
 

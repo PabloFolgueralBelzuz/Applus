@@ -7,9 +7,8 @@ publicado del mismo nombre mediante el conector `controlcrm`.
   de oportunidad. GOLD se filtra por `Source = CRM` o `Source = CIS`.
 - **LABS:** compara las tres capas desde el 01/01/2026 por fecha de creación,
   utilizando los importes base del PBIP.
-- **Duplicados LABS:** hace accesible el diagnóstico de la página oculta del PBIP.
-  Lee las tablas calculadas originales, sin filtro temporal adicional. Las OV
-  vacías se muestran como «Sin número de OV», no como un único negocio duplicado.
+- **Duplicados LABS:** permanece oculto en la navegación. Se conservan las
+  consultas y el diagnóstico original para no eliminar su implementación.
 - Los recuentos utilizan las ocho medidas originales del modelo. Sus claves
   distintas no siempre coinciden entre tablas. Los totales de las comparativas
   proceden del modelo y no se calculan sumando recuentos por estado.
@@ -22,6 +21,12 @@ publicado del mismo nombre mediante el conector `controlcrm`.
 La app requiere inicio de sesión y acceso al modelo. No guarda datos de negocio
 ni modifica los sistemas de origen. Fabricator gestiona la ejecución local y la
 publicación; no es necesario iniciar otro servidor.
+
+La identidad visual utiliza el naranja `#ff6900` y los grises de Applus+,
+con variantes de contraste para textos y modo oscuro. El logo oficial se sirve
+localmente desde `packages/frontend/public/applus-logo.svg`, sin modificar sus
+colores ni proporciones. Fuente del recurso:
+[web oficial de Applus+](https://www.applus.com/en/dam/jcr:f1ae9c53-cd83-4e17-ae35-05dd72fb360f/Applus_Logo_RGB.svg).
 
 ## Referencia de la plantilla
 

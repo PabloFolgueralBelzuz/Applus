@@ -22,14 +22,21 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'CRM y CIS' })).toHaveAttribute('aria-current', 'page');
   });
 
-  it('navigates between the PBIP pages and the duplicates diagnostic', () => {
+  it('navigates between the visible PBIP pages without exposing duplicates', () => {
     render(<App />);
+    expect(screen.queryByRole('button', { name: 'Duplicados LABS' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'LABS' }));
     expect(screen.getByText('Vista labs')).toBeVisible();
     expect(screen.getByText('Fecha de creación desde el 01/01/2026')).toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: 'Duplicados LABS' }));
-    expect(screen.getByText('Vista duplicates')).toBeVisible();
+    expect(screen.queryByText('Vista duplicates')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'CRM y CIS' }));
+    expect(screen.getByText('Vista crm')).toBeVisible();
     expect(screen.queryByText('Fecha de creación desde el 01/01/2026')).toBeNull();
+  });
+
+  it('shows the locally bundled official Applus logo', () => {
+    render(<App />);
+    expect(screen.getByRole('img', { name: 'Applus+' })).toHaveAttribute('src', '/applus-logo.svg');
   });
 
   it('remounts the active comparison when refreshing without changing the page', () => {
